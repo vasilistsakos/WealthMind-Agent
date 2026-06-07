@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WealthMind Agent - Control Center</title>
+    <link rel="stylesheet" href="style.css"> 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🏦 WealthMind <span>Agent v1.2</span></div>
+        <p>Αυτόνομος Σύμβουλος Επενδύσεων & Διαχείρισης Χαρτοφυλακίου</p>
+    </header>
+
+    <main class="container">
+        
+        <section class="control-panel">
+            <h2>👤 Προφίλ Επενδυτή</h2>
+            <form id="agent-form">
+                <div class="input-group">
+                    <label for="client-name">Ονοματεπώνυμο Πελάτη:</label>
+                    <input type="text" id="client-name" placeholder="e.g. Βασίλειος Τσάκος" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="investment-amount">Κεφάλαιο προς Επένδυση (€):</label>
+                    <input type="number" id="investment-amount" placeholder="e.g. 100000" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="risk-level">Επίπεδο Ρίσκου:</label>
+                    <select id="risk-level">
+                        <option value="low">Χαμηλό (Ασφάλεια / Ομόλογα)</option>
+                        <option value="medium" selected>Μεσαίο (Ισορροπημένο / Μερισματικό)</option>
+                        <option value="high">Υψηλό (Ανάπτυξη / Μετοχές & Tech)</option>
+                    </select>
+                </div>
+
+                <button type="button" id="start-agent-btn">⚡ Ενεργοποίηση Agent</button>
+            </form>
+        </section>
+
+        <section class="output-panel">
+            
+            <div class="agent-thoughts-box">
+                <h3>🧠 Ροή Σκέψης Πράκτορα (Agent Log)</h3>
+                <div id="agent-log">
+                    <p class="status-idle">Αναμονή για εισαγωγή δεδομένων...</p>
+                </div>
+            </div>
+
+            <div class="results-box hidden" id="results-box">
+                <h3>📊 Προτεινόμενο Επενδυτικό Χαρτοφυλάκιο</h3>
+                
+                <div class="portfolio-content">
+                    <div id="portfolio-allocation">
+                        </div>
+                    <div class="chart-container">
+                        <canvas id="portfolioChart"></canvas> </div>
+                </div>
+
+                <div class="ai-rationale">
+                    <h4>🤖 Σκεπτικό του Agent:</h4>
+                    <p id="ai-text-rationale"></p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
